@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>VIDTUBE — Watch what moves you</title>
+  <meta name="description" content="VIDTUBE is a video discovery experience. Explore videos, creators, and topics in one place.">
+  <style>
+    :root{color-scheme:dark;--bg:#0f0f10;--panel:#181819;--panel2:#222224;--line:#2c2c2f;--muted:#aaaab0;--text:#f5f5f6;--red:#ff3152;--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input{font:inherit}button{color:inherit;cursor:pointer;border:0}
+    .topbar{height:70px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:24px;padding:0 26px;background:rgba(15,15,16,.94);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .brand{display:flex;align-items:center;gap:10px;min-width:210px;font-size:22px;font-weight:900;letter-spacing:-1px}.brand-mark{width:34px;height:28px;border-radius:9px;background:var(--red);display:grid;place-items:center;box-shadow:0 5px 20px #ff315244}.brand-mark:after{content:"";margin-left:3px;border-left:10px solid white;border-top:6px solid transparent;border-bottom:6px solid transparent}.brand span:last-child{color:var(--red)}
+    .search-wrap{display:flex;align-items:center;max-width:610px;flex:1;margin:auto}.search{height:44px;display:flex;flex:1;border:1px solid #39393d;background:#19191b;border-radius:999px;overflow:hidden}.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:white;padding:0 19px}.search input::placeholder{color:#85858b}.search button{width:58px;background:#29292c;border-left:1px solid #39393d;font-size:18px}.mic{width:42px;height:42px;border-radius:50%;background:#242427;margin-left:10px;font-size:17px}
+    .top-actions{display:flex;align-items:center;gap:12px;margin-left:auto}.icon-btn{width:42px;height:42px;border-radius:50%;background:transparent;font-size:20px}.icon-btn:hover,.mic:hover{background:#303034}.upload-btn{background:#242427;padding:11px 16px;border-radius:999px;font-weight:700}.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffc46b,#ff5a7a);font-weight:900;color:#32151b}
+    .layout{display:grid;grid-template-columns:230px minmax(0,1fr);max-width:1700px;margin:auto}.sidebar{height:calc(100vh - 70px);position:sticky;top:70px;overflow:auto;padding:22px 14px;border-right:1px solid rgba(255,255,255,.05)}.nav-group{padding:0 0 17px;margin-bottom:16px;border-bottom:1px solid var(--line)}.nav-item{width:100%;display:flex;align-items:center;gap:17px;padding:12px 14px;border-radius:12px;background:transparent;text-align:left;color:#d7d7db}.nav-item .ico{width:22px;text-align:center;font-size:19px}.nav-item.active{background:#29292d;color:white;font-weight:750}.nav-item:hover{background:#222225}.nav-title{padding:0 14px 10px;color:var(--muted);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px}.side-note{padding:14px;color:#85858b;font-size:12px;line-height:1.6}
+    main{min-width:0;padding:25px 30px 60px}.welcome{display:flex;align-items:end;justify-content:space-between;gap:20px;margin:4px 0 23px}.eyebrow{color:var(--red);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.welcome h1{font-size:clamp(27px,3vw,38px);letter-spacing:-1.5px;margin:5px 0 4px}.welcome p{margin:0;color:var(--muted)}.welcome-tag{padding:9px 13px;border:1px solid #39393d;border-radius:999px;color:#c9c9ce;font-size:12px;white-space:nowrap}
+    .chips{display:flex;gap:9px;overflow:auto;padding:2px 0 20px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border-radius:999px;padding:9px 16px;background:#242427;color:#e5e5e8;font-size:13px;font-weight:650}.chip.active{background:#f2f2f3;color:#171719}
+    .section-head{display:flex;align-items:center;justify-content:space-between;margin:8px 0 16px}.section-head h2{font-size:19px;margin:0;letter-spacing:-.4px}.section-head a{color:var(--red);font-size:13px;text-decoration:none;font-weight:700}
+    .featured{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin-bottom:32px}.feature-card{min-height:225px;position:relative;overflow:hidden;border-radius:var(--radius);padding:23px;display:flex;flex-direction:column;justify-content:end;background:linear-gradient(115deg,#30244e,#a34472 55%,#f5a15e)}.feature-card:before{content:"";position:absolute;width:250px;height:250px;border:1px solid #ffffff33;border-radius:50%;right:12%;top:-35%;box-shadow:0 0 0 25px #ffffff0b,0 0 0 55px #ffffff08}.feature-card.secondary{background:linear-gradient(120deg,#164c50,#258b88 55%,#a6c66a)}.feature-card>*{position:relative}.feature-label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:900;color:#fffC}.feature-card h3{font-size:25px;max-width:430px;line-height:1.1;margin:9px 0}.feature-card p{margin:0;color:#ffffffd9;font-size:13px}.feature-play{position:absolute;right:22px;bottom:22px;width:46px;height:46px;border-radius:50%;background:white;color:#222;display:grid;place-items:center;font-size:17px}
+    .video-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:27px 18px}.video-card{min-width:0}.thumb{aspect-ratio:16/9;border-radius:14px;position:relative;overflow:hidden;display:grid;place-items:center;background:linear-gradient(135deg,#21304c,#5876a7)}.thumb:before,.thumb:after{content:"";position:absolute;border-radius:50%;background:#ffffff14}.thumb:before{width:180px;height:180px;right:-25px;top:-65px}.thumb:after{width:120px;height:120px;left:15%;bottom:-80px}.thumb.art2{background:linear-gradient(135deg,#4d2635,#d16d62)}.thumb.art3{background:linear-gradient(135deg,#193d38,#71a68c)}.thumb.art4{background:linear-gradient(135deg,#463c70,#c18ad7)}.thumb.art5{background:linear-gradient(135deg,#493d25,#d5a44e)}.thumb.art6{background:linear-gradient(135deg,#1e3449,#4c9bc2)}.thumb.art7{background:linear-gradient(135deg,#452b28,#d27d4b)}.thumb.art8{background:linear-gradient(135deg,#263d56,#7d9bb2)}.thumb.art9{background:linear-gradient(135deg,#3e2e50,#b78cbb)}.thumb-symbol{font-size:58px;filter:drop-shadow(0 8px 18px #0005);z-index:1}.duration{position:absolute;right:9px;bottom:9px;background:#09090bdc;padding:4px 7px;border-radius:5px;font-size:11px;font-weight:800}.video-info{display:flex;gap:11px;padding-top:12px}.channel-avatar{width:37px;height:37px;flex:0 0 37px;border-radius:50%;display:grid;place-items:center;background:#35353b;color:#f3d6dc;font-weight:850}.video-copy{min-width:0;flex:1}.video-copy h3{font-size:14px;line-height:1.35;margin:0 0 6px;font-weight:750}.video-copy p{margin:0;color:var(--muted);font-size:12px;line-height:1.65}.more{background:transparent;color:#aaa;font-size:19px;padding:0 3px;align-self:flex-start}
+    .shorts-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0 32px}.short{height:205px;border-radius:14px;padding:15px;display:flex;align-items:end;position:relative;overflow:hidden;background:linear-gradient(155deg,#4a315e,#e26a83)}.short:nth-child(2){background:linear-gradient(155deg,#174c50,#8bbd8a)}.short:nth-child(3){background:linear-gradient(155deg,#473c23,#d3a64d)}.short:nth-child(4){background:linear-gradient(155deg,#253d63,#7895d0)}.short:before{content:"";position:absolute;width:140px;height:140px;border:1px solid #ffffff55;border-radius:50%;top:15px;right:-35px;box-shadow:0 0 0 20px #ffffff12,0 0 0 40px #ffffff0a}.short strong{z-index:1;font-size:14px;line-height:1.25}.short span{position:absolute;top:13px;left:14px;font-size:11px;font-weight:900;letter-spacing:1px}
+    footer{border-top:1px solid var(--line);margin-top:42px;padding:22px 0;color:#777780;font-size:12px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+    @media(max-width:1100px){.layout{grid-template-columns:76px minmax(0,1fr)}.sidebar{padding:18px 9px}.nav-item{justify-content:center;padding:13px 5px}.nav-item .label,.nav-title,.side-note{display:none}.nav-item .ico{font-size:21px}.nav-group{padding-bottom:12px}.brand{min-width:165px}.video-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:700px){.topbar{height:60px;padding:0 13px;gap:10px}.brand{min-width:auto;font-size:19px}.brand-mark{width:30px;height:25px}.search-wrap{max-width:none}.search{height:39px}.search input{padding:0 12px;font-size:13px}.search button{width:43px}.mic,.upload-btn,.top-actions .icon-btn{display:none}.top-actions{gap:5px}.avatar{width:32px;height:32px}.layout{display:block}.sidebar{position:fixed;z-index:6;top:auto;bottom:0;left:0;right:0;width:100%;height:62px;background:#171719;border-right:0;border-top:1px solid var(--line);padding:5px 7px;display:flex;justify-content:space-around}.nav-group{display:contents}.nav-item{width:auto;flex:1;display:flex;flex-direction:column;gap:1px;padding:5px 2px;border-radius:9px}.nav-item .ico{font-size:18px}.nav-item .label{display:block;font-size:9px}.nav-group:nth-child(n+2){display:none}main{padding:20px 15px 85px}.welcome{align-items:start}.welcome-tag{display:none}.featured{grid-template-columns:1fr}.feature-card{min-height:185px}.feature-card.secondary{display:none}.video-grid{grid-template-columns:1fr;gap:22px}.thumb{border-radius:12px}.video-info{padding-top:9px}.shorts-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.short{height:170px}.section-head h2{font-size:17px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark"></div><div>VID<span>TUBE</span></div></div>
+    <div class="search-wrap"><div class="search"><input type="search" placeholder="Search videos, creators, and more" aria-label="Search"><button aria-label="Search">⌕</button></div><button class="mic" aria-label="Voice search">🎙</button></div>
+    <div class="top-actions"><button class="upload-btn">＋ Create</button><button class="icon-btn" aria-label="Notifications">♧</button><div class="avatar">V</div></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Main navigation">
+      <div class="nav-group">
+        <button class="nav-item active"><span class="ico">⌂</span><span class="label">Home</span></button>
+        <button class="nav-item"><span class="ico">▣</span><span class="label">Explore</span></button>
+        <button class="nav-item"><span class="ico">▶</span><span class="label">Short videos</span></button>
+        <button class="nav-item"><span class="ico">◉</span><span class="label">Subscriptions</span></button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-title">Your space</div>
+        <button class="nav-item"><span class="ico">▤</span><span class="label">Your channel</span></button>
+        <button class="nav-item"><span class="ico">◷</span><span class="label">History</span></button>
+        <button class="nav-item"><span class="ico">♡</span><span class="label">Liked videos</span></button>
+        <button class="nav-item"><span class="ico">▱</span><span class="label">Watch later</span></button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-title">Discover</div>
+        <button class="nav-item"><span class="ico">♫</span><span class="label">Music</span></button>
+        <button class="nav-item"><span class="ico">🎮</span><span class="label">Gaming</span></button>
+        <button class="nav-item"><span class="ico">✦</span><span class="label">Technology</span></button>
+        <button class="nav-item"><span class="ico">⚽</span><span class="label">Sports</span></button>
+      </div>
+      <div class="side-note">A fresh place for videos, creators, and ideas.<br><br>© 2026 VIDTUBE</div>
+    </aside>
+    <main>
+      <section class="welcome">
+        <div><div class="eyebrow">Your world of video</div><h1>Find your next favorite.</h1><p>Fresh videos, new voices, endless things to explore.</p></div>
+        <div class="welcome-tag">✦ Made for discovery</div>
+      </section>
+      <div class="chips" aria-label="Video categories">
+        <button class="chip active">For you</button><button class="chip">Trending</button><button class="chip">Music</button><button class="chip">Gaming</button><button class="chip">Technology</button><button class="chip">Education</button><button class="chip">Sports</button><button class="chip">Live</button><button class="chip">Podcasts</button><button class="chip">Travel</button>
+      </div>
+      <section class="featured">
+        <article class="feature-card"><div class="feature-label">✦ Editor's spotlight</div><h3>Big ideas start with a single play.</h3><p>Discover creators who make every moment count.</p><button class="feature-play" aria-label="Play featured video">▶</button></article>
+        <article class="feature-card secondary"><div class="feature-label">Creator corner</div><h3>Your next inspiration is here.</h3><p>Meet fresh voices and creative minds.</p><button class="feature-play" aria-label="Explore creators">↗</button></article>
+      </section>
+      <section>
+        <div class="section-head"><h2>Recommended for you</h2><a href="#">View all ↗</a></div>
+        <div class="video-grid">
+          <article class="video-card"><div class="thumb"><span class="thumb-symbol">🏔️</span><span class="duration">12:48</span></div><div class="video-info"><div class="channel-avatar">N</div><div class="video-copy"><h3>Finding quiet places in a busy world</h3><p>Nomad Notes<br>248K views · 2 days ago</p></div><button class="more" aria-label="More options">⋮</button></div></article>
+          <article class="video-card"><div class="thumb art2"><span class="thumb-symbol">🎧</span><span class="duration">28:16</span></div><div class="video-info"><div class="channel-avatar">S</div><div class="video-copy"><h3>Sounds that make an ordinary day better</h3><p>Studio Sessions<br>89K views · 1 day ago</p></div><button class="more" aria-label="More options">⋮</button></div></article>
+          <article class="video-card"><div class="thumb art3"><span class="thumb-symbol">🌱</span><span class="duration">09:32</span></div><div class="video-info"><div class="channel-avatar">G</div><div class="video-copy"><h3>Small habits, meaningful changes</h3><p>Good Things Daily<br>512K views · 5 days ago</p></div><button class="more" aria-label="More options">⋮</button></div></article>
+          <article class="video-card"><div class="thumb art4"><span class="thumb-symbol">💡</span><span class="duration">16:05</span></div><div class="video-info"><div class="channel-avatar">M</div><div class="video-copy"><h3>Creative thinking: see the world differently</h3><p>Make It Matter<br>76K views · 3 days ago</p></div><button class="more" aria-label="More options">⋮</button></div></article>
+          <article class="video-card"><div class="thumb art5"><span class="thumb-symbol">☕</span><span class="duration">07:41</span></div><div class="video-info"><div class="channel-avatar">C</div><div class="video-copy"><h3>A little guide to better mornings</h3><p>Calm Corner<br>134K views · 6 days ago</p></div><button class="more" aria-label="More options">⋮</button></div></article>
+          <article class="video-card"><div class="thumb art6"><span class="thumb-symbol">🚀</span><span class="duration">21:19</span></div><div class="video-info"><div class="channel-avatar">F</div><div class="video-copy"><h3>How the next generation of tech is taking shape</h3><p>Future Frame<br>301K views · 4 days ago</p></div><button class="more" aria-label="More options">⋮</button></div></article>
+        </div>
+      </section>
+      <section style="margin-top:36px">
+        <div class="section-head"><h2>Quick bites · Short videos</h2><a href="#">Explore shorts ↗</a></div>
+        <div class="shorts-strip"><article class="short"><span>01 / SHORT</span><strong>One minute of creative inspiration</strong></article><article class="short"><span>02 / SHORT</span><strong>Little moments, big energy</strong></article><article class="short"><span>03 / SHORT</span><strong>A quick idea worth keeping</strong></article><article class="short"><span>04 / SHORT</span><strong>See something new today</strong></article></div>
+      </section>
+      <section>
+        <div class="section-head"><h2>More to explore</h2><a href="#">See categories ↗</a></div>
+        <div class="video-grid">
+          <article class="video-card"><div class="thumb art7"><span class="thumb-symbol">🍜</span><span class="duration">14:02</span></div><div class="video-info"><div class="channel-avatar">T</div><div class="video-copy"><h3>Street food stories from around the world</h3><p>Table Stories<br>420K views · 1 week ago</p></div><button class="more" aria-label="More options">⋮</button></div></article>
+          <article class="video-card"><div class="thumb art8"><span class="thumb-symbol">📷</span><span class="duration">11:37</span></div><div class="video-info"><div class="channel-avatar">L</div><div class="video-copy"><h3>Make everyday photos feel cinematic</h3><p>Lens Lab<br>97K views · 2 days ago</p></div><button class="more" aria-label="More options">⋮</button></div></article>
+          <article class="video-card"><div class="thumb art9"><span class="thumb-symbol">🎨</span><span class="duration">18:54</span></div><div class="video-info"><div class="channel-avatar">A</div><div class="video-copy"><h3>From blank page to finished artwork</h3><p>Art in Progress<br>62K views · 4 days ago</p></div><button class="more" aria-label="More options">⋮</button></div></article>
+        </div>
+      </section>
+      <footer><span>© 2026 VIDTUBE · A new space to discover videos.</span><span>About　 ·　 Help　 ·　 Privacy　 ·　 Terms</span></footer>
+    </main>
+  </div>
+</body>
+</html>
